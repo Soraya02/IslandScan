@@ -1,0 +1,51 @@
+{
+  "name": "Subscription",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID of the user"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "expired",
+        "cancelled"
+      ],
+      "default": "active",
+      "description": "Subscription status"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When subscription started"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When subscription expires (1 year from start)"
+    },
+    "amount_paid": {
+      "type": "number",
+      "default": 50.0,
+      "description": "Amount paid for this subscription in USD"
+    },
+    "last_weekly_scan": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date of the last automated weekly scan"
+    },
+    "next_weekly_scan": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date of the next scheduled weekly scan"
+    }
+  },
+  "required": [
+    "user_id",
+    "status",
+    "start_date",
+    "end_date"
+  ]
+}

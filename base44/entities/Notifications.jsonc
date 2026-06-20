@@ -1,0 +1,41 @@
+{
+  "name": "Notification",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID of the user"
+    },
+    "scan_id": {
+      "type": "string",
+      "description": "ID of the related scan result"
+    },
+    "title": {
+      "type": "string",
+      "description": "Notification title"
+    },
+    "message": {
+      "type": "string",
+      "description": "Notification message"
+    },
+    "ranking": {
+      "type": "string",
+      "enum": [
+        "malicious",
+        "suspicious",
+        "clean",
+        "unknown"
+      ]
+    },
+    "read": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "user_id",
+    "title",
+    "message",
+    "ranking"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "name": "ScanResult",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID of the user who initiated the scan"
+    },
+    "email_subject": {
+      "type": "string",
+      "description": "Subject line of the scanned email"
+    },
+    "link_url": {
+      "type": "string",
+      "description": "The URL that was scanned"
+    },
+    "ranking": {
+      "type": "string",
+      "enum": [
+        "malicious",
+        "suspicious",
+        "clean",
+        "unknown"
+      ],
+      "description": "Threat ranking result"
+    },
+    "scan_type": {
+      "type": "string",
+      "default": "metadata",
+      "description": "Type of scan performed"
+    },
+    "cost": {
+      "type": "number",
+      "default": 0.25,
+      "description": "Cost of this scan in USD"
+    },
+    "details": {
+      "type": "string",
+      "description": "Detailed analysis notes"
+    },
+    "notified": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether user was notified about this result"
+    }
+  },
+  "required": [
+    "user_id",
+    "link_url",
+    "ranking"
+  ]
+}

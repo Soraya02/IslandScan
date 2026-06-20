@@ -1,0 +1,43 @@
+{
+  "name": "UserProfile",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID of the user"
+    },
+    "scan_email": {
+      "type": "string",
+      "description": "Email address used for scanning"
+    },
+    "email_set_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date when scan email was last changed"
+    },
+    "total_scans": {
+      "type": "number",
+      "default": 0,
+      "description": "Total number of scans performed"
+    },
+    "total_spent": {
+      "type": "number",
+      "default": 0,
+      "description": "Total amount spent on scans in USD"
+    },
+    "threats_found": {
+      "type": "number",
+      "default": 0,
+      "description": "Total malicious or suspicious results"
+    },
+    "last_weekly_scan": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp of the last automated weekly scan run"
+    }
+  },
+  "required": [
+    "user_id",
+    "scan_email"
+  ]
+}
